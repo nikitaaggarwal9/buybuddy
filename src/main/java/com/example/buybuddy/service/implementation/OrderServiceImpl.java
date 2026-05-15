@@ -1,6 +1,7 @@
 package com.example.buybuddy.service.implementation;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,7 +40,13 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order createOrder(OrderRequest orderRequest) {
         Customer customer = customerRepository.findById(orderRequest.getCustomerId()).orElseThrow(() -> new ResourceNotFoundException("Customer not found!"));
-        List<Product> products = productRepository.findAllById(orderRequest.getProductIds());
+        // List<Product> products = productRepository.findAllById(orderRequest.getProductIds());
+        
+        List<Product> products = new ArrayList<>();
+        for(Long id: orderRequest.getProductIds()) {
+            Product p = productRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Product not found with id "+ id));
+            products.add(p);
+        }
 
         if(products.size() < orderRequest.getProductIds().size()) {
             throw new ResourceNotFoundException("Few products are out of stock!");

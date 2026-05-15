@@ -3,12 +3,14 @@ package com.example.buybuddy.service.implementation;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.example.buybuddy.exception.ResourceNotFoundException;
 import com.example.buybuddy.model.Customer;
 import com.example.buybuddy.repository.CustomerRepository;
 import com.example.buybuddy.service.CustomerService;
 
+@Service
 public class CustomerServiceImpl implements CustomerService{
     @Autowired
     private CustomerRepository customerRepository;

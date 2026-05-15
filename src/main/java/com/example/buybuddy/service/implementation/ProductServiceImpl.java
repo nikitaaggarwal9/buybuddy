@@ -3,12 +3,14 @@ package com.example.buybuddy.service.implementation;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.example.buybuddy.exception.ResourceNotFoundException;
 import com.example.buybuddy.model.Product;
 import com.example.buybuddy.repository.ProductRepository;
 import com.example.buybuddy.service.ProductService;
 
+@Service
 public class ProductServiceImpl implements ProductService {
     @Autowired
     private ProductRepository productRepository;
@@ -35,7 +37,7 @@ public class ProductServiceImpl implements ProductService {
         product.setCategory(updatedProduct.getCategory());
         product.setPrice(updatedProduct.getPrice());
         product.setQuantity(updatedProduct.getQuantity());
-        return product;
+        return productRepository.save(product);
     }
 
     @Override
